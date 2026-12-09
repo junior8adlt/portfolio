@@ -14,7 +14,8 @@ export function ExhibitImage({
   const tall = visual.height > visual.width;
 
   return (
-    <figure className={tall ? "max-w-[320px]" : "w-full"}>
+    // 300px lets three phone captures share one row in the 976px content column (3×300 + 2×32 gap)
+    <figure className={tall ? "max-w-[300px]" : "w-full"}>
       <div className="overflow-hidden border border-ink-line bg-ink-raise">
         <div className="flex items-center gap-2 border-b border-ink-line px-3 py-2">
           <span className="flex gap-1.5" aria-hidden="true">
@@ -39,7 +40,7 @@ export function ExhibitImage({
             alt={visual.caption}
             width={visual.width}
             height={visual.height}
-            sizes={tall ? "(max-width: 640px) 80vw, 320px" : "(max-width: 1024px) 100vw, 1024px"}
+            sizes={tall ? "(max-width: 640px) 80vw, 300px" : "(max-width: 1024px) 100vw, 1024px"}
             className="block w-full"
           />
         )}
